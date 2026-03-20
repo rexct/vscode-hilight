@@ -1,0 +1,10 @@
+2024-01-15 10:00:01 INFO  Application started successfully
+2024-01-15 10:00:02 INFO  Connected to database
+2024-01-15 10:00:05 WARN  High memory usage detected: 85%
+2024-01-15 10:00:10 ERROR Failed to load configuration file
+2024-01-15 10:00:11 INFO  Retrying configuration load...
+2024-01-15 10:00:12 INFO  Configuration loaded from fallback
+2024-01-15 10:00:15 WARN  Deprecated API endpoint called: /api/v1/users
+2024-01-15 10:00:20 ERROR Connection timeout after 30s
+2024-01-15 10:00:21 INFO  Reconnecting...
+2024-01-15 10:00:22 INFO  Connection restored

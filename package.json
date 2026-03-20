@@ -1,0 +1,98 @@
+{
+  "name": "textlog-hilight",
+  "displayName": "TextLog Highlight",
+  "description": "Highlight words and regex patterns in .textlog files based on configurable rules",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:textlog"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "textlog",
+        "extensions": [
+          ".textlog"
+        ],
+        "aliases": [
+          "TextLog"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "TextLog Highlight",
+      "properties": {
+        "textlogHighlight.rules": {
+          "type": "array",
+          "default": [
+            {
+              "pattern": "ERROR",
+              "color": "#ff0000",
+              "backgroundColor": "#ff000030"
+            },
+            {
+              "pattern": "WARN",
+              "color": "#ffa500",
+              "backgroundColor": "#ffa50030"
+            },
+            {
+              "pattern": "INFO",
+              "color": "#00ff00"
+            }
+          ],
+          "description": "List of highlight rules. Each rule has a 'pattern' (plain text or regex), and optional 'isRegex', 'color', 'backgroundColor', 'bold', 'italic' properties.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "The text or regex pattern to highlight"
+              },
+              "isRegex": {
+                "type": "boolean",
+                "default": false,
+                "description": "Whether the pattern is a regular expression"
+              },
+              "color": {
+                "type": "string",
+                "description": "Foreground color (e.g. '#ff0000' or 'red')"
+              },
+              "backgroundColor": {
+                "type": "string",
+                "description": "Background color (e.g. '#ff000030')"
+              },
+              "bold": {
+                "type": "boolean",
+                "default": false,
+                "description": "Whether to render the match in bold"
+              },
+              "italic": {
+                "type": "boolean",
+                "default": false,
+                "description": "Whether to render the match in italic"
+              }
+            },
+            "required": [
+              "pattern"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.0"
+  }
+}
